@@ -272,7 +272,7 @@ elseif (VITA)
 		SceIme_stub SceVshBridge_stub SceKernelDmacMgr_stub
 		# Link order matters for static archives: vitashark depends on the
 		# sceShaccCg* symbols, so it must come BEFORE the libraries that provide them.
-		vitashark SceShaccCg_stub SceShaccCgExt mathneon m
+		vitashark SceShaccCg_stub SceShaccCgExt taihen_stub mathneon m
 	)
 	vita_create_self(pvz-portable.self pvz-portable UNSAFE)
 	# Title ID: 9 characters. Bubble name is the TITLE in param.sfo.
