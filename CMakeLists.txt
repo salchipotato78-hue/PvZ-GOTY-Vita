@@ -280,8 +280,9 @@ elseif (VITA)
 	target_compile_options(pvz-portable PRIVATE -ffunction-sections -fdata-sections)
 	target_link_options(pvz-portable PRIVATE -Wl,--gc-sections)
 	vita_create_self(pvz-portable.self pvz-portable UNSAFE)
-	# Title ID: 9 characters. Bubble name is the TITLE in param.sfo.
-	vita_create_vpk(pvz-portable.vpk PVZGOTY01
+	# Title ID: 9 characters, 4 letters followed by 5 digits (e.g. PCSE00001).
+	# Bubble name is the TITLE in param.sfo.
+	vita_create_vpk(pvz-portable.vpk PVZG00001
 		pvz-portable.self
 		VERSION "01.00"
 		NAME "Plants vs Zombies"
