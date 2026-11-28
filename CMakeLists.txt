@@ -274,6 +274,11 @@ elseif (VITA)
 		# sceShaccCg* symbols, so it must come BEFORE the libraries that provide them.
 		vitashark SceShaccCg_stub SceShaccCgExt taihen_stub mathneon m
 	)
+	# The Vita binary overflowed segment 0 when converting to SCE ELF
+	# ("Cannot allocate ... for SCE data ... segment 1 overlaps"). Strip unused
+	# code/data sections to shrink the text segment and leave room for the SCE data.
+	target_compile_options(pvz-portable PRIVATE -ffunction-sections -fdata-sections)
+	target_link_options(pvz-portable PRIVATE -Wl,--gc-sections)
 	vita_create_self(pvz-portable.self pvz-portable UNSAFE)
 	# Title ID: 9 characters. Bubble name is the TITLE in param.sfo.
 	vita_create_vpk(pvz-portable.vpk PVZGOTY01
