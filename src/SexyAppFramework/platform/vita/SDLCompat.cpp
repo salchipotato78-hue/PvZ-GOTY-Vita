@@ -77,18 +77,26 @@ bool SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags, const char* title, const char
 	return true;
 }
 
+// The Vita does not create this folder for us, and saves and game data fail
+// silently without it. sceIoMkdir fails with EEXIST when the folder already
+// exists, which is fine to ignore.
+static void EnsureDataDir()
+{
+	sceIoMkdir("ux0:data", 0777);
+	sceIoMkdir("ux0:data/PvZ", 0777);
+}
+
+// Read-only game data (main.pak, properties/) is looked up here. It lives in
+// ux0:data/PvZ/ so it can be copied with VitaShell without touching the app folder.
 const char* SDL_GetBasePath(void)
 {
-	return "app0:/";
+	EnsureDataDir();
+	return "ux0:data/PvZ/";
 }
 
 char* SDL_GetPrefPath(const char*, const char*)
 {
-	// The Vita does not create this folder for us, and saves fail silently
-	// without it. sceIoMkdir fails with EEXIST when the folder already exists,
-	// which is fine to ignore.
-	sceIoMkdir("ux0:data", 0777);
-	sceIoMkdir("ux0:data/PvZ", 0777);
+	EnsureDataDir();
 
 	char* path = static_cast<char*>(malloc(sizeof("ux0:data/PvZ/")));
 	if (path)
