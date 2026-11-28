@@ -28,6 +28,9 @@ jobs:
           -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY=ON
         cmake --build build -j"$(nproc)"
 
+    - name: Fix CONTENT_ID in VPK
+      run: python3 scripts/vita-fix-contentid.py build/pvz-portable.vpk
+
     - name: Collect VPK
       run: |
         mkdir -p dist

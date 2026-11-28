@@ -298,13 +298,6 @@ elseif (VITA)
 	if(NOT LIVEAREA_CHECK EQUAL 0)
 		message(FATAL_ERROR "LiveArea: imágenes no válidas para PS Vita (ver scripts/check-livearea.py)")
 	endif()
-	# vita_create_vpk deja CONTENT_ID vacío en param.sfo; el instalador de la Vita lo necesita.
-	add_custom_target(pvz-vita-contentid ALL
-		COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/vita-fix-contentid.py ${CMAKE_CURRENT_BINARY_DIR}/pvz-portable.vpk
-		COMMENT "Rellenando CONTENT_ID en pvz-portable.vpk"
-		VERBATIM
-	)
-	add_dependencies(pvz-vita-contentid pvz-portable)
 elseif (NINTENDO_SWITCH)
 	target_link_libraries(pvz-portable PRIVATE GLESv2 EGL glapi drm_nouveau)
 
