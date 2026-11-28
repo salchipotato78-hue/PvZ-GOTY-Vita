@@ -9,6 +9,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <psp2/io/fcntl.h>
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
@@ -17,6 +18,21 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+
+// En Vita no hay consola: printf y los mensajes de error no se ven. Todo lo que
+// SDL/Sexy registra se añade a ux0:data/PvZ/pvz-log.txt, legible con VitaShell.
+static void AppendLogFile(const char* text)
+{
+	sceIoMkdir("ux0:data", 0777);
+	sceIoMkdir("ux0:data/PvZ", 0777);
+	SceUID fd = sceIoOpen("ux0:data/PvZ/pvz-log.txt", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
+	if (fd >= 0)
+	{
+		sceIoWrite(fd, text, strlen(text));
+		sceIoWrite(fd, "\n", 1);
+		sceIoClose(fd);
+	}
+}
 
 extern "C"
 {
@@ -64,16 +80,21 @@ size_t SDL_strlcpy(char* dst, const char* src, size_t maxlen)
 
 void SDL_LogMessage(int, SDL_LogPriority, const char* fmt, ...)
 {
+	char buf[1024];
 	va_list args;
 	va_start(args, fmt);
-	vprintf(fmt, args);
+	vsnprintf(buf, sizeof(buf), fmt, args);
 	va_end(args);
-	printf("\n");
+	printf("%s\n", buf);
+	AppendLogFile(buf);
 }
 
 bool SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags, const char* title, const char* message, SDL_Window*)
 {
-	printf("[%s] %s\n", title ? title : "", message ? message : "");
+	char buf[1024];
+	snprintf(buf, sizeof(buf), "[%s] %s", title ? title : "", message ? message : "");
+	printf("%s\n", buf);
+	AppendLogFile(buf);
 	return true;
 }
 

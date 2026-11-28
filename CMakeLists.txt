@@ -292,6 +292,19 @@ elseif (VITA)
 		FILE ${CMAKE_CURRENT_SOURCE_DIR}/sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
 		FILE ${CMAKE_CURRENT_SOURCE_DIR}/sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml
 	)
+	# El instalador de la Vita rechaza (0x8010113D) imágenes del LiveArea que no sean PNG de 8 bits indexados sin transparencia.
+	execute_process(COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-livearea.py ${CMAKE_CURRENT_SOURCE_DIR}
+		RESULT_VARIABLE LIVEAREA_CHECK)
+	if(NOT LIVEAREA_CHECK EQUAL 0)
+		message(FATAL_ERROR "LiveArea: imágenes no válidas para PS Vita (ver scripts/check-livearea.py)")
+	endif()
+	# vita_create_vpk deja CONTENT_ID vacío en param.sfo; el instalador de la Vita lo necesita.
+	add_custom_target(pvz-vita-contentid ALL
+		COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/vita-fix-contentid.py ${CMAKE_CURRENT_BINARY_DIR}/pvz-portable.vpk
+		COMMENT "Rellenando CONTENT_ID en pvz-portable.vpk"
+		VERBATIM
+	)
+	add_dependencies(pvz-vita-contentid pvz-portable)
 elseif (NINTENDO_SWITCH)
 	target_link_libraries(pvz-portable PRIVATE GLESv2 EGL glapi drm_nouveau)
 
