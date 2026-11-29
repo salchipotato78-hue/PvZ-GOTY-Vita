@@ -2290,12 +2290,12 @@ void SexyAppBase::StartLoadingThread()
 	{
 		mYieldMainThread = true;
 		mLoadingThreadStarted = true;
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) || defined(__vita__)
+		// Vita: creating a std::thread crashes the app (verified with a core dump), and the
+		// loading proc is empty, so run it synchronously like the Emscripten build does.
 		LoadingThreadProcStub(this);
 #else
-		Sexy::LogInfoLn("DIAG thread: creating std::thread");
 		mLoadingThread = std::thread(LoadingThreadProcStub, this); // keep joinable: detach() throws on devkitA64/libnx
-		Sexy::LogInfoLn("DIAG thread: std::thread created");
 #endif
 	}
 }
