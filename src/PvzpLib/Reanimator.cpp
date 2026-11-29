@@ -220,8 +220,10 @@ inline void ReanimationFillInMissingData(void*& thePrev, void*& theValue)
 
 bool ReanimationLoadDefinition(const std::string& theFileName, ReanimatorDefinition* theDefinition)
 {
+	PvzpLogLn("DIAG xml start '{}'", theFileName);
 	if (!DefinitionLoadXML(theFileName, &gReanimatorDefMap, theDefinition))
 		return false;
+	PvzpLogLn("DIAG xml done '{}'", theFileName);
 
 	for (int aTrackIndex = 0; aTrackIndex < theDefinition->mTracks.count; aTrackIndex++)
 	{
@@ -367,7 +369,9 @@ void ReanimationCreateAtlas(ReanimatorDefinition* theDefinition, ReanimationType
 	aTimer.Start();
 	ReanimAtlas* aAtlas = new ReanimAtlas();
 	theDefinition->mReanimAtlas = aAtlas;
+	PvzpLogLn("DIAG atlas start '{}'", aParam.mReanimFileName);
 	aAtlas->ReanimAtlasCreate(theDefinition);
+	PvzpLogLn("DIAG atlas done '{}'", aParam.mReanimFileName);
 
 #ifdef LOW_MEMORY
 	for (ReanimAtlasImage& aImage : aAtlas->mImageArray)

@@ -222,7 +222,9 @@ void ReanimAtlas::ReanimAtlasCreate(ReanimatorDefinition* theReanimDef)
 	}
 
 	int aAtlasWidth, aAtlasHeight;
+	PvzpLogLn("DIAG arrange start, {} images", static_cast<int>(mImageArray.size()));
 	ArrangeImages(aAtlasWidth, aAtlasHeight);
+	PvzpLogLn("DIAG arrange done {}x{}", aAtlasWidth, aAtlasHeight);
 
 	for (int aTrackIndex = 0; aTrackIndex < theReanimDef->mTracks.count; aTrackIndex++)
 	{
@@ -240,7 +242,9 @@ void ReanimAtlas::ReanimAtlasCreate(ReanimatorDefinition* theReanimDef)
 		}
 	}
 
+	PvzpLogLn("DIAG memory image start");
 	mMemoryImage.reset(ReanimAtlasMakeBlankMemoryImage(aAtlasWidth, aAtlasHeight));
+	PvzpLogLn("DIAG memory image done");
 	Graphics aMemoryGraphis(mMemoryImage.get());
 	for (int aImageIndex = 0; aImageIndex < static_cast<int>(mImageArray.size()); aImageIndex++)
 	{
