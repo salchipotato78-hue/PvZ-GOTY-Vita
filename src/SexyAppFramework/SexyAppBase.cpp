@@ -2274,6 +2274,7 @@ void SexyAppBase::LoadingThreadCompleted()
 
 void SexyAppBase::LoadingThreadProcStub(SexyAppBase *theArg)
 {
+	Sexy::LogInfoLn("DIAG thread: loading thread running");
 	SexyAppBase* aSexyApp = theArg;
 
 	aSexyApp->LoadingThreadProc();
@@ -2292,7 +2293,9 @@ void SexyAppBase::StartLoadingThread()
 #ifdef __EMSCRIPTEN__
 		LoadingThreadProcStub(this);
 #else
+		Sexy::LogInfoLn("DIAG thread: creating std::thread");
 		mLoadingThread = std::thread(LoadingThreadProcStub, this); // keep joinable: detach() throws on devkitA64/libnx
+		Sexy::LogInfoLn("DIAG thread: std::thread created");
 #endif
 	}
 }

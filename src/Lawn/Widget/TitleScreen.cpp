@@ -225,8 +225,11 @@ void TitleScreen::Update()
 
 	if (mTitleState == TitleState::TITLESTATE_WAITING_FOR_FIRST_DRAW)
 	{
+		PvzpLogLn("DIAG title: music init start");
 		mApp->mMusic->MusicTitleScreenInit();
+		PvzpLogLn("DIAG title: music init done, starting loading thread");
 		mApp->StartLoadingThread();
+		PvzpLogLn("DIAG title: loading thread start returned");
 
 		mTitleState = TitleState::TITLESTATE_POPCAP_LOGO;
 		if (mDisplayPartnerLogo)
