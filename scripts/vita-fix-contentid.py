@@ -10,7 +10,7 @@ import struct
 import sys
 import zipfile
 
-CONTENT_ID_SUFFIX = b"PVZPORTABLE0000"
+CONTENT_ID_SUFFIX = b"PVZPORTABLE00000"  # 16 caracteres: el CONTENT_ID completo debe medir 36
 TITLE_ID = b"PVZG00001"
 
 
@@ -18,6 +18,8 @@ def patch_sfo(data: bytes) -> bytes:
     d = bytearray(data)
     _, _, keyoff, dataoff, count = struct.unpack("<4sIIII", bytes(d[:20]))
     value = b"UP0001-" + TITLE_ID + b"_00-" + CONTENT_ID_SUFFIX
+    if len(value) != 36:
+        raise SystemExit(f"CONTENT_ID debe medir 36 caracteres, mide {len(value)}")
     for i in range(count):
         base = 20 + i * 16
         k, fmt, ln, mx, off = struct.unpack("<HHIII", bytes(d[base:base + 16]))

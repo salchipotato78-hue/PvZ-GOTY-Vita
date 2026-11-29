@@ -17,7 +17,7 @@ Pendiente (bloqueantes):
 
 Fix instalación (error 0x8010113D):
 - Los PNG del LiveArea (icon0, pic0, bg0, startup) son PNG de 8 bits indexados, 256 colores y SIN transparencia (sin tRNS). Si alguno tiene alfa, el instalador falla al 99% con 0x8010113D. pic0 se aplanó sobre negro para quitarla. scripts/check-livearea.py lo valida y CMake falla si no cumple.
-- CONTENT_ID de param.sfo: vita_create_vpk lo deja vacío. scripts/vita-fix-contentid.py lo rellena (UP0001-PVZG00001_00-PVZPORTABLE0000). Lo ejecuta el paso "Fix CONTENT_ID in VPK" de vita.yml, después de compilar (no dentro de CMake: el VPK aún no existe durante el build). Comprobar en hardware.
+- CONTENT_ID de param.sfo: vita_create_vpk lo deja vacío. scripts/vita-fix-contentid.py lo rellena (UP0001-PVZG00001_00-PVZPORTABLE00000 (36 caracteres; con 35 el instalador falla)). Lo ejecuta el paso "Fix CONTENT_ID in VPK" de vita.yml, después de compilar (no dentro de CMake: el VPK aún no existe durante el build). Comprobar en hardware.
 
 Depuración en hardware (pantalla en negro tras la intro):
 - En Vita no hay consola ni se ven los mensajes de error (SDL_ShowSimpleMessageBox sólo hacía printf). Ahora todo lo que SDL/Sexy registra y los mensajes de error se añaden a ux0:data/PvZ/pvz-log.txt; abrir ese fichero con VitaShell para ver la causa.
