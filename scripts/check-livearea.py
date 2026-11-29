@@ -11,9 +11,9 @@ import sys
 
 ASSETS = {
     "sce_sys/icon0.png": (128, 128),
-    "sce_sys/pic0.png": (280, 158),
+    "sce_sys/pic0.png": (960, 544),
     "sce_sys/livearea/contents/bg0.png": (840, 500),
-    "sce_sys/livearea/contents/startup.png": (960, 544),
+    "sce_sys/livearea/contents/startup.png": (280, 158),
 }
 
 

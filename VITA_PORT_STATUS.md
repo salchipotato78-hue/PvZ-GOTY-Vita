@@ -16,7 +16,8 @@ Pendiente (bloqueantes):
 5. Rendimiento 60 fps: la lógica original corre a 100 Hz; perfilar en hardware, reducir resolución de capa, LOW_MEMORY.
 
 Fix instalación (error 0x8010113D):
-- Los PNG del LiveArea (icon0, pic0, bg0, startup) son PNG de 8 bits indexados, 256 colores y SIN transparencia (sin tRNS). Si alguno tiene alfa, el instalador falla al 99% con 0x8010113D. pic0 se aplanó sobre negro para quitarla. scripts/check-livearea.py lo valida y CMake falla si no cumple.
+- Los PNG del LiveArea (icon0, pic0, bg0, startup) son PNG de 8 bits indexados, 256 colores y SIN transparencia (sin tRNS). Tamaños de referencia (verificados con un VPK de Sonic 1 que instala): icon0 128x128, pic0 960x544, bg0 840x500, startup 280x158. scripts/check-livearea.py valida estos tamaños y CMake falla si no cumple.
+- template.xml debe usar el esquema que instala (igual que el VPK de Sonic): <livearea style="a1" format-ver="01.00" content-rev="1">, <livearea-background> y <gate><startup-image>. El título viene de param.sfo; no usar <livearea-title> ni <livearea-startup>, que no son del esquema y hacían que el instalador rechazara el paquete con 0x8010113D.
 - CONTENT_ID de param.sfo: vita_create_vpk lo deja vacío. scripts/vita-fix-contentid.py lo rellena (UP0001-PVZG00001_00-PVZPORTABLE00000 (36 caracteres; con 35 el instalador falla)). Lo ejecuta el paso "Fix CONTENT_ID in VPK" de vita.yml, después de compilar (no dentro de CMake: el VPK aún no existe durante el build). Comprobar en hardware.
 
 Depuración en hardware (pantalla en negro tras la intro):
