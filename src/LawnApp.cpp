@@ -1636,14 +1636,18 @@ void LawnApp::LoadingThreadProc()
 {
 	if (!PvzpLoadResources("LoaderBar"))
 		return;
+	PvzpLogLn("DIAG load: LoaderBar done");
 
 	PvzpStringListLoad("Properties/LawnStrings.txt");
+	PvzpLogLn("DIAG load: LawnStrings done");
 	PvzpStringListReadFile("Properties/ZombatarTOS.txt");
+	PvzpLogLn("DIAG load: ZombatarTOS done");
 
 	// Load localized properties AFTER LawnStrings so they can override string values
 	LoadProperties("properties/default.xml", false, false);
 	LoadProperties("properties/Layout.xml", false, false);
 	LoadProperties("properties/pvz-portable.xml", false, false);
+	PvzpLogLn("DIAG load: properties done");
 
 	if (mTitleScreen)
 	{
@@ -1665,8 +1669,11 @@ void LawnApp::LoadingThreadProc()
 
 	PvzpHesitationBracket aHesitationResources("Resources");
 
+	PvzpLogLn("DIAG load: before LoadingImages");
 	LoadGroup("LoadingImages", 9);
+	PvzpLogLn("DIAG load: LoadingImages done");
 	LoadGroup("LoadingFonts", 54);
+	PvzpLogLn("DIAG load: LoadingFonts done");
 	if (mLoadingFailed || mShutdown || mCloseRequest)
 		return;
 	mDefaultFont = FONT_PICO129; // framework widgets fall back to this when no font is set
@@ -1675,6 +1682,7 @@ void LawnApp::LoadingThreadProc()
 	PvzpLogLn("loading '{}' {} ms", "resources", static_cast<int>(aTimer.GetDuration()));
 
 	mMusic->MusicInit();
+	PvzpLogLn("DIAG load: MusicInit done");
 	// aDuration goes unused
 	//int aDuration = max(aTimer.GetDuration(), 0.0);
 	aTimer.Start();
@@ -1685,6 +1693,7 @@ void LawnApp::LoadingThreadProc()
 	mReanimatorCache = std::make_unique<ReanimatorCache>();
 	mReanimatorCache->ReanimatorCacheInitialize();
 	PvzpFoleyInitialize(gLawnFoleyParamArray, LENGTH(gLawnFoleyParamArray));
+	PvzpLogLn("DIAG load: foley/reanim cache done");
 
 	PvzpLogLn("loading '{}' {} ms", "stuff", static_cast<int>(aTimer.GetDuration()));
 	aTimer.Start();
@@ -1697,7 +1706,9 @@ void LawnApp::LoadingThreadProc()
 	//aDuration = max(aTimer.GetDuration(), 0.0);
 	aTimer.Start();
 
+	PvzpLogLn("DIAG load: PreloadForUser start");
 	PreloadForUser();
+	PvzpLogLn("DIAG load: PreloadForUser done");
 	if (mLoadingFailed || mShutdown || mCloseRequest)
 		return;
 
